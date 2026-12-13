@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Jam 2.0 | Institution Innovation Council, VIT-IST</title>
+  <meta name="description" content="Game Jam 2.0 is a two-day game development competition with an AI tools workshop, run by the Institution Innovation Council at VIT-IST during Innovation Week 2027. Teams of 5 build a game on a surprise theme.">
+  <meta name="theme-color" content="#A8DBFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Game Jam 2.0">
+  <meta property="og:description" content="Two days. Teams of 5. Learn new AI tools, build a game on a surprise theme, and get a fair score for your build.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Tiny5&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('jam-motion'); } catch (e) {}
+      if (m !== 'on' && m !== 'off') {
+        m = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+      }
+      document.documentElement.setAttribute('data-motion', m);
+    })();
+  </script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="sprite" data-sprite="jar"></span>
+        <span>Game Jam 2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#schedule" data-nav="schedule">Schedule</a>
+        <a href="#workshop" data-nav="workshop">Workshop</a>
+        <a href="#rules" data-nav="rules">Rules</a>
+        <a href="#details" data-nav="details">Details</a>
+        <a href="#results" data-nav="results" data-results-link hidden>Results</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-tools">
+        <a class="deadline-chip" href="#schedule" data-deadline-chip hidden>
+          <span class="sprite" data-sprite="clock"></span>
+          <span data-deadline-chip-text>Submit by 1:00 PM</span>
+        </a>
+        <button class="motion-toggle" type="button" id="motion-toggle">
+          <span class="sprite" data-sprite="pause" data-motion-icon></span>
+          <span class="motion-label" data-motion-label>Stop animation</span>
+        </button>
+        <a class="btn btn--primary btn--small header-cta" href="#register" data-register-link>Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud cloud--a sprite" data-sprite="cloud"></span>
+        <span class="cloud cloud--b sprite" data-sprite="cloud"></span>
+        <span class="cloud cloud--c sprite" data-sprite="cloud"></span>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="host">
+            <span class="logo-slot" data-logo="council">Institution Innovation Council</span>
+            <span class="logo-slot" data-logo="vitist">VIT-IST</span>
+          </div>
+          <p class="host-note">Part of Innovation Week 2027</p>
+
+          <h1 class="hero-title" id="hero-title">Game Jam 2.0</h1>
+          <p class="lede">A two-day game development competition. Learn new AI tools, build a game on a surprise theme, and get a fair score for what you make.</p>
+
+          <dl class="signposts">
+            <div class="signpost">
+              <dt>Date</dt>
+              <dd data-field="dates">To be announced</dd>
+            </div>
+            <div class="signpost">
+              <dt>Venue</dt>
+              <dd data-field="venue">To be announced</dd>
+            </div>
+            <div class="signpost">
+              <dt>Team size</dt>
+              <dd>5 members</dd>
+            </div>
+          </dl>
+
+          <div class="actions">
+            <a class="btn btn--primary" href="#register" data-register-link>Register your team</a>
+            <a class="btn" href="#schedule">See the schedule</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="mascot sprite" data-sprite="jar"></span>
+          <span class="island sprite" data-sprite="island"></span>
+        </div>
+      </div>
+
+      <div class="hills" aria-hidden="true"></div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="overworld" aria-labelledby="highlights-title">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="highlights-title">What makes this jam different</h2>
+        <ul class="inventory">
+          <li class="slot">
+            <span class="slot-icon slot-icon--blue sprite" data-sprite="chip"></span>
+            <div>
+              <h3>AI tools workshop</h3>
+              <p>Day 1 opens with a hands-on workshop on AI tools, plugins and connectors you can put straight into your build.</p>
+            </div>
+          </li>
+          <li class="slot">
+            <span class="slot-icon slot-icon--jam sprite" data-sprite="envelope"></span>
+            <div>
+              <h3>Surprise theme</h3>
+              <p data-theme-highlight>The theme stays sealed until 2:00 PM on Day 1, so every team starts from the same line.</p>
+            </div>
+          </li>
+          <li class="slot">
+            <span class="slot-icon slot-icon--butter sprite" data-sprite="scales"></span>
+            <div>
+              <h3>Fair judging</h3>
+              <p>Judges score anonymous builds against a published 100-point guide. Audience votes don't change the main result.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="overworld schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="schedule-title">Schedule</h2>
+          <p>Two days, eleven stops. Follow the road from the opening to the awards.</p>
+        </div>
+
+        <div class="boss-banner" role="group" aria-labelledby="boss-title">
+          <span class="boss-icon sprite" data-sprite="upload" aria-hidden="true"></span>
+          <div class="boss-body">
+            <h3 id="boss-title">Final submission</h3>
+            <p class="boss-time">Day 2, 1:00 PM</p>
+            <p class="boss-note">Late submissions lose points. Submit a playable build and a 1-page note.</p>
+          </div>
+          <div class="boss-clock" data-countdown>
+            <p class="boss-clock-label">Date to be announced</p>
+          </div>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Choose a day">
+          <button class="day-tab" type="button" role="tab" id="tab-day1" aria-controls="day1" aria-selected="true">
+            <span class="day-tab-name">Day 1</span>
+            <span class="day-tab-date" data-field="day1Date" data-tba="Date to be announced">Date to be announced</span>
+          </button>
+          <button class="day-tab" type="button" role="tab" id="tab-day2" aria-controls="day2" aria-selected="false" tabindex="-1">
+            <span class="day-tab-name">Day 2</span>
+            <span class="day-tab-date" data-field="day2Date" data-tba="Date to be announced">Date to be announced</span>
+          </button>
+        </div>
+
+        <div class="worlds">
+          <section class="world" id="day1" role="tabpanel" aria-labelledby="tab-day1">
+            <h3 class="world-title">Day 1: learn and start building</h3>
+            <div class="map-wrap">
+              <ol class="map">
+                <li class="stop" data-day="1" data-time="10:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="flag"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">10:00 AM</p>
+                    <h4 class="stop-title">Inauguration</h4>
+                    <p class="stop-desc">Opening of Game Jam 2.0.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop" data-day="1" data-time="11:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="board"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">11:00 AM</p>
+                    <h4 class="stop-title">AI tools workshop</h4>
+                    <p class="stop-desc">Hands-on session: AI tools, plugins, connectors and resources.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop" data-day="1" data-time="13:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="bowl"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">1:00 PM</p>
+                    <h4 class="stop-title">Lunch</h4>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop stop--theme" data-day="1" data-time="14:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="envelope"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">2:00 PM</p>
+                    <h4 class="stop-title">Theme reveal and start</h4>
+                    <p class="stop-desc">The surprise theme is announced and build time begins.</p>
+                    <p class="theme-slot" data-theme-slot>
+                      <span class="sprite" data-sprite="lock" aria-hidden="true"></span>
+                      <span data-theme-text>Theme sealed until 2:00 PM</span>
+                    </p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop" data-day="1" data-time="15:30">
+                  <span class="stop-tile"><span class="sprite" data-sprite="eye"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">3:30 PM</p>
+                    <h4 class="stop-title">Guest walk-through</h4>
+                    <p class="stop-desc">The guest visits selected teams to see work in progress.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop stop--rest" data-day="1" data-time="18:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="moon"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">6:00 PM</p>
+                    <h4 class="stop-title">Day 1 ends</h4>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="world" id="day2" role="tabpanel" aria-labelledby="tab-day2" hidden>
+            <h3 class="world-title">Day 2: finish, submit, celebrate</h3>
+            <div class="map-wrap">
+              <ol class="map">
+                <li class="stop" data-day="2" data-time="08:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="pad"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">8:00 AM</p>
+                    <h4 class="stop-title">Competition</h4>
+                    <p class="stop-desc">Build, test and polish your game.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop stop--boss" data-day="2" data-time="13:00" data-deadline>
+                  <span class="stop-tile"><span class="sprite" data-sprite="upload"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">1:00 PM, deadline</p>
+                    <h4 class="stop-title">Final submission</h4>
+                    <p class="stop-desc">Upload your playable build and 1-page note. Late submissions lose points.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop" data-day="2" data-time="13:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="bowl"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">After 1:00 PM</p>
+                    <h4 class="stop-title">Lunch</h4>
+                    <p class="stop-desc">Right after submissions close.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop" data-day="2" data-time="17:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="trophy"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">About 5:00 PM</p>
+                    <h4 class="stop-title">Awards</h4>
+                    <p class="stop-desc">Results are announced and the guest presents the awards.</p>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+                <li class="stop stop--rest" data-day="2" data-time="18:00">
+                  <span class="stop-tile"><span class="sprite" data-sprite="star"></span></span>
+                  <div class="stop-card">
+                    <p class="stop-time">6:00 PM</p>
+                    <h4 class="stop-title">Close</h4>
+                    <p class="stop-status" data-status-text></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="ledge" aria-hidden="true"></div>
+    </section>
+
+    <!-- WORKSHOP AND GUEST -->
+    <section class="section" id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop-grid">
+        <div class="section-head">
+          <h2 id="workshop-title">Workshop and guest</h2>
+          <p>The Day 1 workshop covers tools you can use in the jam itself, starting that afternoon.</p>
+        </div>
+
+        <article class="guest-card" aria-labelledby="guest-name">
+          <div class="guest-photo" data-guest-photo>
+            <span class="sprite" data-sprite="guest" aria-hidden="true"></span>
+          </div>
+          <div class="guest-body">
+            <p class="guest-role">Guest</p>
+            <h3 class="guest-name" id="guest-name" data-field="guestName">To be announced</h3>
+            <p class="guest-profile" data-field="guestProfile" data-tba="The guest's profile will appear here once confirmed.">The guest's profile will appear here once confirmed.</p>
+            <p class="guest-duties">Visits selected teams on Day 1 at 3:30 PM and presents the awards on Day 2.</p>
+          </div>
+        </article>
+
+        <div class="topics">
+          <h3>What the workshop covers</h3>
+          <ul class="topic-list">
+            <li class="topic">
+              <span class="topic-icon sprite" data-sprite="chip" aria-hidden="true"></span>
+              <div><h4>AI tools</h4><p>Tools that help with code, art, sound and testing.</p></div>
+            </li>
+            <li class="topic">
+              <span class="topic-icon sprite" data-sprite="plug" aria-hidden="true"></span>
+              <div><h4>Plugins</h4><p>Add-ons that extend your game engine or editor.</p></div>
+            </li>
+            <li class="topic">
+              <span class="topic-icon sprite" data-sprite="nodes" aria-hidden="true"></span>
+              <div><h4>Connectors</h4><p>Links between AI tools and the apps you already use.</p></div>
+            </li>
+            <li class="topic">
+              <span class="topic-icon sprite" data-sprite="book" aria-hidden="true"></span>
+              <div><h4>Resources</h4><p>Where to find free assets, docs and tutorials.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES AND JUDGING -->
+    <section class="section section--tint" id="rules" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="rules-title">Rules and judging</h2>
+          <p>Judges see the game, not the team. Here's what to hand in and how it's scored.</p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rulebook">
+            <h3>Rules</h3>
+            <ul class="rule-list">
+              <li class="rule">
+                <span class="rule-icon sprite" data-sprite="upload" aria-hidden="true"></span>
+                <div>
+                  <h4>Submit two things</h4>
+                  <p>A playable build of your game and a 1-page note about it.</p>
+                </div>
+              </li>
+              <li class="rule">
+                <span class="rule-icon sprite" data-sprite="lock" aria-hidden="true"></span>
+                <div>
+                  <h4>Keep the build anonymous</h4>
+                  <p>No team name, college or credits anywhere in the build.</p>
+                </div>
+              </li>
+              <li class="rule">
+                <span class="rule-icon sprite" data-sprite="clock" aria-hidden="true"></span>
+                <div>
+                  <h4>Submit on time</h4>
+                  <p>Submissions close at 1:00 PM on Day 2. A late submission loses points.</p>
+                </div>
+              </li>
+              <li class="rule">
+                <span class="rule-icon sprite" data-sprite="check" aria-hidden="true"></span>
+                <div>
+                  <h4>Free assets and AI help are allowed</h4>
+                  <p>Use free assets and AI-assisted coding as much as you like.</p>
+                </div>
+              </li>
+              <li class="rule">
+                <span class="rule-icon sprite" data-sprite="scales" aria-hidden="true"></span>
+                <div>
+                  <h4>Judges decide the main result</h4>
+                  <p>Audience votes do not change it.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="submit-how">How to submit: <strong data-field="submissionMethod">To be announced</strong></p>
+          </div>
+
+          <div class="scoreboard">
+            <h3>How games are scored</h3>
+            <p class="scoreboard-intro">Every game is scored out of 100.</p>
+            <ul class="stats" data-stats>
+              <li class="stat" style="--pts:30">
+                <span class="stat-name">Gameplay and fun</span>
+                <span class="stat-pts">30</span>
+                <span class="stat-bar" aria-hidden="true"></span>
+              </li>
+              <li class="stat" style="--pts:30">
+                <span class="stat-name">Creativity and theme</span>
+                <span class="stat-pts">30</span>
+                <span class="stat-bar" aria-hidden="true"></span>
+              </li>
+              <li class="stat" style="--pts:15">
+                <span class="stat-name">Polish</span>
+                <span class="stat-pts">15</span>
+                <span class="stat-bar" aria-hidden="true"></span>
+              </li>
+              <li class="stat" style="--pts:15">
+                <span class="stat-name">Technical execution</span>
+                <span class="stat-pts">15</span>
+                <span class="stat-bar" aria-hidden="true"></span>
+              </li>
+              <li class="stat" style="--pts:10">
+                <span class="stat-name">Completeness and demo</span>
+                <span class="stat-pts">10</span>
+                <span class="stat-bar" aria-hidden="true"></span>
+              </li>
+            </ul>
+            <p class="scoreboard-total"><span>Total</span><span>100</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY DETAILS -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="details-title">Key details</h2>
+          <p>Anything marked "To be announced" will be filled in here as soon as it's confirmed.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Dates</dt><dd data-field="dates">To be announced</dd></div>
+          <div class="fact"><dt>Venue</dt><dd data-field="venue">To be announced</dd></div>
+          <div class="fact"><dt>Team size</dt><dd>5 members</dd></div>
+          <div class="fact"><dt>Teams</dt><dd>About 20 (around 100 participants)</dd></div>
+          <div class="fact"><dt>Who can join</dt><dd data-field="eligibility">To be announced</dd></div>
+          <div class="fact"><dt>Entry fee</dt><dd data-field="fee">To be announced</dd></div>
+          <div class="fact"><dt>Registration deadline</dt><dd data-field="regDeadline">To be announced</dd></div>
+          <div class="fact fact--wide"><dt>Prizes</dt><dd data-prizes>To be announced</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="section section--butter" id="register" aria-labelledby="register-title">
+      <div class="wrap register-grid">
+        <div>
+          <h2 id="register-title">Register your team</h2>
+          <p>Register once for the whole team. Keep these ready before you start:</p>
+          <ul class="need-list">
+            <li>A team name</li>
+            <li>Details for all 5 members</li>
+            <li>A contact person for the team</li>
+          </ul>
+        </div>
+        <div class="register-box" data-register-box>
+          <p class="register-state" data-register-state>Registration opens soon. The link will appear here.</p>
+          <span class="btn btn--block is-disabled" data-register-cta>Registration opens soon</span>
+          <p class="register-meta">Deadline: <strong data-field="regDeadline">To be announced</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS (shown only when published in config.js) -->
+    <section class="section" id="results" aria-labelledby="results-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="results-title">Results</h2>
+          <p>Final scores out of 100, as locked by the judges.</p>
+        </div>
+        <ol class="podium" data-podium></ol>
+        <div class="table-wrap">
+          <table class="results-table">
+            <caption class="visually-hidden">All teams ranked by final score</caption>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Game</th><th scope="col">Score</th></tr></thead>
+            <tbody data-results-body></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contact-title">Contact</h2>
+          <p>Questions about teams, rules or registration? Reach the event coordinators.</p>
+        </div>
+        <ul class="contacts" data-contacts>
+          <li class="contact contact--tba">
+            <span class="sprite contact-icon" data-sprite="guest" aria-hidden="true"></span>
+            <div>
+              <p class="contact-name">Coordinators</p>
+              <p class="is-tba">To be announced</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-logos">
+        <span class="logo-slot logo-slot--dark" data-logo="council">Institution Innovation Council</span>
+        <span class="logo-slot logo-slot--dark" data-logo="vitist">VIT Innovation and Startup Lab (VIT-IST)</span>
+      </div>
+      <p>Game Jam 2.0 is run by the Institution Innovation Council, VIT Innovation and Startup Lab (VIT-IST), as part of Innovation Week 2027.</p>
+      <a class="back-top" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="#schedule" data-nav="schedule"><span class="sprite" data-sprite="flag" aria-hidden="true"></span>Schedule</a>
+    <a href="#rules" data-nav="rules"><span class="sprite" data-sprite="scales" aria-hidden="true"></span>Rules</a>
+    <a href="#workshop" data-nav="workshop"><span class="sprite" data-sprite="chip" aria-hidden="true"></span>Guest</a>
+    <a href="#results" data-nav="results" data-results-link hidden><span class="sprite" data-sprite="trophy" aria-hidden="true"></span>Results</a>
+    <a href="#register" data-nav="register"><span class="sprite" data-sprite="pad" aria-hidden="true"></span>Register</a>
+  </nav>
+</body>
+</html>
