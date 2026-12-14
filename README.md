@@ -10,7 +10,7 @@ No build step: upload the folder to any static host.
 | `index.html` | All page content: home, schedule, workshop and guest, rules and judging, key details, register, results, contact |
 | `config.js` | **The only file organisers need to edit**: dates, venue, guest, prizes, fee, contacts, logos, registration link, theme, results |
 | `styles.css` | Look and layout |
-| `app.js` | Pixel art, live schedule ("You are here"), deadline countdown, day tabs, animation toggle |
+| `app.js` | Pixel art, live schedule ("You are here"), deadline countdown, day tabs, animation toggle, scroll reveals and other motion |
 | `assets/` | Favicon; put the official logos and guest photo here |
 
 ## Filling in details
@@ -35,6 +35,8 @@ index.html?now=2027-02-16T12:30   (Day 2, 30 minutes before the deadline)
 ## Accessibility
 
 Phone-first layout with a bottom tab bar, large touch targets, visible keyboard focus, a skip link, keyboard-operable day tabs (arrow keys, Home and End), and a **Stop animation** button. Animation is also off by default for visitors whose device asks for reduced motion.
+
+All motion (hero entrance, scroll reveals, parallax, the road drawing in, score bars filling, button bursts) uses stepped, pixel-style timing and switches off with that same button. Content never depends on it: with animation off, or if the script fails to load, everything is simply shown.
 
 ## Brief items still waiting on organisers
 

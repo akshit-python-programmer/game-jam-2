@@ -880,6 +880,297 @@ h4 { font-size: 1.125rem; line-height: 1.3; }
   .map { --step: 0.75rem; }
 }
 
+/* =====================================================================
+   Motion layer: stepped "pixel" timing so movement feels like sprites,
+   not slides. Everything here switches off with the Stop animation toggle.
+   ===================================================================== */
+
+/* ---------- Header: scroll meter and raised state ---------- */
+.scroll-meter {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(var(--line) * -1);
+  height: var(--line);
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--jam) 0 14px, var(--butter) 14px 28px);
+  clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+}
+.site-nav a { transition: background-color 160ms steps(2), border-color 160ms steps(2), transform 100ms ease-out; }
+.site-nav a:hover { transform: translateY(-2px); }
+.site-nav a[aria-current="true"] .sprite,
+.tabbar a[aria-current="true"] .sprite { animation: hop 420ms steps(3); }
+.tabbar a { transition: background-color 160ms steps(2); }
+.motion-toggle { transition: transform 80ms ease-out, box-shadow 80ms ease-out, background-color 160ms steps(2); }
+.motion-toggle:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-sm); background: var(--butter-soft); }
+.motion-toggle:active { transform: translate(1px, 1px); box-shadow: none; }
+.deadline-chip .sprite { animation: tick-tock 1s steps(1) infinite; }
+@keyframes tick-tock { 50% { transform: rotate(-12deg); } }
+.brand .sprite { transition: transform 120ms steps(2); }
+.brand:hover .sprite { transform: translateY(-3px) rotate(-8deg); }
+
+/* ---------- Buttons: pixel shine sweep ---------- */
+.btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -30%;
+  width: 10px;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 16px 0 0 rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+.btn--primary:hover::after,
+.btn--primary:focus-visible::after { animation: shine 560ms steps(7); }
+@keyframes shine { to { left: 115%; } }
+
+/* pixel burst fired by app.js on clicks */
+.pixel-bit {
+  position: fixed;
+  z-index: 200;
+  width: 9px; height: 9px;
+  margin: -4px 0 0 -4px;
+  pointer-events: none;
+  background: var(--c, var(--butter));
+  border: 2px solid var(--ink);
+  animation: bit-fly 640ms steps(8) forwards;
+}
+@keyframes bit-fly {
+  70% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 26px)); opacity: 0; }
+}
+
+/* ---------- Hero ---------- */
+.sky, .hero-art, .hero-copy { will-change: transform; }
+html[data-motion="on"] .hero .sky {
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--sy, 0) * 0.35px), 0);
+}
+html[data-motion="on"] .hero-art {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--sy, 0) * 0.2px + var(--my, 0) * -8px), 0);
+}
+html[data-motion="on"] .hero-copy { transform: translate3d(0, calc(var(--sy, 0) * -0.07px), 0); }
+
+.twinkle {
+  position: absolute;
+  width: 4px; height: 4px;
+  opacity: 0.85;
+  background: var(--white);
+  box-shadow: 4px 0 var(--white), -4px 0 var(--white), 0 4px var(--white), 0 -4px var(--white);
+  animation: twinkle 3.2s steps(1) var(--d, 0s) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  15%, 45% { opacity: 0.45; transform: scale(0.75); }
+  30% { opacity: 1; transform: none; }
+  60% { opacity: 0; }
+}
+
+.title-word { display: inline-block; white-space: nowrap; }
+.title-letter { display: inline-block; transition: transform 100ms steps(2); }
+.title-word--num { color: var(--jam-deep); }
+html[data-motion="on"] .title-letter {
+  animation: letter-drop 620ms steps(6) backwards;
+  animation-delay: calc(240ms + var(--i, 0) * 55ms);
+}
+@keyframes letter-drop {
+  0% { transform: translateY(-0.7em); opacity: 0; }
+  55% { transform: translateY(0.07em); opacity: 1; }
+  80% { transform: translateY(-0.04em); }
+  100% { transform: none; opacity: 1; }
+}
+@media (hover: hover) {
+  .title-letter:hover { transform: translateY(-0.08em); }
+}
+
+html[data-motion="on"] .hero-copy > .host,
+html[data-motion="on"] .hero-copy > .host-note,
+html[data-motion="on"] .hero-copy > .lede,
+html[data-motion="on"] .hero-copy > .actions,
+html[data-motion="on"] .signpost { animation: rise 520ms steps(5) backwards; }
+.hero-copy > .host { animation-delay: 60ms; }
+.hero-copy > .host-note { animation-delay: 140ms; }
+.hero-copy > .lede { animation-delay: 820ms; }
+.signpost:nth-child(1) { animation-delay: 940ms; }
+.signpost:nth-child(2) { animation-delay: 1020ms; }
+.signpost:nth-child(3) { animation-delay: 1100ms; }
+.hero-copy > .actions { animation-delay: 1200ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+.signpost { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+@media (hover: hover) {
+  .signpost:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+}
+
+.hero-float {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  animation: float 3.2s steps(4) 1s infinite;
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+.mascot { cursor: pointer; }
+.mascot.is-landed { animation: idle-hop 5s steps(30) infinite; }
+.mascot.is-landed.is-jumping { animation: mascot-jump 560ms steps(6); }
+@keyframes idle-hop {
+  0%, 86%, 100% { transform: none; }
+  90% { transform: translateY(-10%); }
+  94% { transform: translateY(2%) scaleY(0.94); }
+}
+@keyframes mascot-jump {
+  0% { transform: none; }
+  35% { transform: translateY(-42%); }
+  55% { transform: translateY(-48%) rotate(-6deg); }
+  85% { transform: translateY(3%) scaleY(0.9); }
+  100% { transform: none; }
+}
+
+/* ---------- Scroll reveal ---------- */
+html.reveal-ready [data-reveal] {
+  --rd: calc(var(--i, 0) * 80ms);
+  transition:
+    opacity 440ms steps(5) var(--rd),
+    translate 440ms steps(5) var(--rd),
+    scale 440ms steps(5) var(--rd),
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 160ms steps(2);
+}
+html.reveal-ready[data-motion="on"] [data-reveal]:not(.is-in) { opacity: 0; }
+html.reveal-ready[data-motion="on"] [data-reveal="up"]:not(.is-in) { translate: 0 28px; }
+html.reveal-ready[data-motion="on"] [data-reveal="left"]:not(.is-in) { translate: -28px 0; }
+html.reveal-ready[data-motion="on"] [data-reveal="right"]:not(.is-in) { translate: 28px 0; }
+html.reveal-ready[data-motion="on"] [data-reveal="pop"]:not(.is-in) { scale: 0.82; }
+
+/* pixel colour bar under each section title, drawn in once visible */
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 5.5rem;
+  height: 0.7rem;
+  margin-top: 0.7rem;
+  border: 2px solid var(--ink);
+  background: linear-gradient(90deg,
+    var(--jam) 0 20%, var(--orange) 20% 40%, var(--butter) 40% 60%,
+    var(--grass) 60% 80%, var(--blue) 80%);
+}
+html.reveal-ready[data-motion="on"] .section-head:not(.is-in) h2::after { clip-path: inset(0 100% 0 0); }
+html[data-motion="on"] .section-head.is-in h2::after { animation: bar-grow 500ms steps(5) 260ms backwards; }
+@keyframes bar-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Cards: lift on hover, icons hop ---------- */
+.topic, .fact, .contact, .stop-card, .guest-card, .scoreboard, .register-box, .podium-item, .day-tab, .slot {
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 160ms steps(2);
+}
+@media (hover: hover) {
+  .topic:hover, .fact:hover, .contact:hover, .stop-card:hover, .day-tab:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .guest-card:hover, .scoreboard:hover, .register-box:hover, .podium-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+  .slot:hover { background: #FFFBEA; }
+  .rule:hover .rule-icon { background: var(--butter-soft); }
+  .slot:hover .slot-icon > svg,
+  .topic:hover .topic-icon > svg,
+  .rule:hover .rule-icon > svg,
+  .contact:hover .contact-icon > svg,
+  .stop:hover .stop-tile > .sprite:not(.player),
+  .fact:hover dt { animation: hop 440ms steps(3); }
+}
+.rule-icon { transition: background-color 160ms steps(2); }
+@keyframes hop { 40% { transform: translateY(-5px); } }
+
+/* ---------- Schedule ---------- */
+.boss-icon > svg { animation: nudge 1.2s steps(2) infinite; }
+@keyframes nudge { 50% { transform: translateY(-3px); } }
+.countdown-unit { overflow: hidden; }
+.countdown-unit b.flip { animation: digit-flip 300ms steps(3); }
+@keyframes digit-flip { from { transform: translateY(-45%); opacity: 0.2; } }
+
+/* road paints itself downward once the map is on screen */
+html.reveal-ready[data-motion="on"] .map-wrap:not(.is-in) .map-path { clip-path: inset(0 0 100% 0); }
+html[data-motion="on"] .map-wrap.is-in .map-path { animation: road-in 1.3s steps(13) 150ms backwards; }
+@keyframes road-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* switching day tabs slides the new world in */
+html[data-motion="on"] .world:not([hidden]) { animation: world-in 360ms steps(4); }
+@keyframes world-in { from { opacity: 0; transform: translateX(18px); } }
+.day-tab[aria-selected="true"] .day-tab-name { animation: hop 400ms steps(3); }
+
+.theme-slot:not(.is-revealed) .sprite { animation: jiggle 3.5s steps(1) infinite; }
+@keyframes jiggle {
+  0%, 88%, 100% { transform: none; }
+  90% { transform: translateX(-2px); }
+  93% { transform: translateX(2px); }
+  96% { transform: translateX(-1px); }
+}
+.theme-slot.is-revealed { animation: reveal-flash 900ms steps(3) 3; }
+@keyframes reveal-flash { 50% { background: var(--white); } }
+
+/* ---------- Workshop, results ---------- */
+.guest-photo > .sprite { animation: float 3s steps(3) infinite; }
+.podium-item:first-child .podium-rank { animation: hop 1.4s steps(3) infinite; }
+
+/* ---------- Scoreboard: segments fill one by one ---------- */
+html.reveal-ready[data-motion="on"] .stat:not(.is-in) .stat-bar i.on { background: var(--paper); }
+html[data-motion="on"] .stat.is-in .stat-bar i.on {
+  animation: seg-on 220ms steps(2) backwards;
+  animation-delay: calc(var(--rd, 0ms) + 320ms + var(--s, 0) * 110ms);
+}
+@keyframes seg-on { from { background: var(--paper); transform: scaleY(0.4); } }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 1rem);
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 3.25rem; height: 3.25rem;
+  padding: 0.7rem;
+  background: var(--butter);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 200ms steps(3), translate 200ms steps(3), visibility 0s linear 200ms,
+    transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.to-top.is-shown {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 200ms steps(3), translate 200ms steps(3), visibility 0s,
+    transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.to-top .sprite { width: 100%; }
+.to-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.to-top:hover .sprite { animation: hop 440ms steps(3) infinite; }
+.to-top:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+@media (min-width: 1024px) { .to-top { right: 1.5rem; bottom: 1.5rem; } }
+
+/* ---------- Footer: the jar mascot strolls along the edge ---------- */
+.site-footer { position: relative; }
+.footer-runner {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 100%;
+  height: 2.1rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.runner { position: absolute; bottom: 0; left: 1.25rem; width: 1.6rem; animation: stroll 26s steps(130) infinite; }
+.runner > .sprite { width: 100%; animation: bob 0.5s steps(2, jump-none) infinite; }
+@keyframes stroll { from { left: -2rem; } to { left: calc(100% + 0.5rem); } }
+.back-top { transition: color 160ms steps(2); }
+.back-top:hover { color: var(--butter); }
+
 /* ---------- Motion off: by the toggle or the OS setting ---------- */
 html[data-motion="off"] *,
 html[data-motion="off"] *::before,
@@ -890,6 +1181,7 @@ html[data-motion="off"] *::after {
 html[data-motion="off"] .cloud--a { left: 52%; }
 html[data-motion="off"] .cloud--b { left: 8%; }
 html[data-motion="off"] .cloud--c { left: 74%; }
+html[data-motion="off"] .twinkle { opacity: 0.6; }
 
 @media (forced-colors: active) {
   .btn, .stop-tile, .stop-card, .day-tab { border-color: CanvasText; }

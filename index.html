@@ -22,6 +22,13 @@
         m = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
       }
       document.documentElement.setAttribute('data-motion', m);
+      // hide scroll-reveal content only when the observer exists; undo if app.js never runs
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+        setTimeout(function () {
+          if (!window.__jamMotionReady) document.documentElement.classList.remove('reveal-ready');
+        }, 3000);
+      }
     })();
   </script>
   <script src="config.js" defer></script>
@@ -58,6 +65,7 @@
         <a class="btn btn--primary btn--small header-cta" href="#register" data-register-link>Register</a>
       </div>
     </div>
+    <div class="scroll-meter" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -102,8 +110,10 @@
         </div>
 
         <div class="hero-art" aria-hidden="true">
-          <span class="mascot sprite" data-sprite="jar"></span>
-          <span class="island sprite" data-sprite="island"></span>
+          <div class="hero-float">
+            <span class="mascot sprite" data-sprite="jar"></span>
+            <span class="island sprite" data-sprite="island"></span>
+          </div>
         </div>
       </div>
 
@@ -502,6 +512,9 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-runner" aria-hidden="true">
+      <span class="runner"><span class="sprite" data-sprite="jar"></span></span>
+    </div>
     <div class="wrap footer-inner">
       <div class="footer-logos">
         <span class="logo-slot logo-slot--dark" data-logo="council">Institution Innovation Council</span>
@@ -511,6 +524,10 @@
       <a class="back-top" href="#top">Back to top</a>
     </div>
   </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top" data-to-top>
+    <span class="sprite" data-sprite="upload" aria-hidden="true"></span>
+  </a>
 
   <nav class="tabbar" aria-label="Quick links">
     <a href="#schedule" data-nav="schedule"><span class="sprite" data-sprite="flag" aria-hidden="true"></span>Schedule</a>
