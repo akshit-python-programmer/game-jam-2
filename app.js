@@ -582,6 +582,7 @@
       for (var i = 0; i < 6; i++) {
         var b = el('i');
         if (i < pts / 5) b.className = 'on';
+        b.style.setProperty('--s', i);
         bar.appendChild(b);
       }
     });
@@ -663,6 +664,17 @@
     }
   }
 
+  function setDigits(node, text) {
+    if (!node || node.textContent === text) return;
+    var first = node.textContent === '00' && !node.hasAttribute('data-set');
+    node.textContent = text;
+    node.setAttribute('data-set', '');
+    if (first || !motionOn()) return;
+    node.classList.remove('flip');
+    void node.offsetWidth;
+    node.classList.add('flip');
+  }
+
   function updateCountdown(t) {
     var box = $('[data-countdown]');
     var chip = $('[data-deadline-chip]');
@@ -689,10 +701,10 @@
         }).join('') + '</div>';
       label = box.querySelector('.boss-clock-label');
     }
-    box.querySelector('[data-u="days"]').textContent = pad(p.d);
-    box.querySelector('[data-u="hrs"]').textContent = pad(p.h);
-    box.querySelector('[data-u="min"]').textContent = pad(p.m);
-    box.querySelector('[data-u="sec"]').textContent = pad(p.s);
+    setDigits(box.querySelector('[data-u="days"]'), pad(p.d));
+    setDigits(box.querySelector('[data-u="hrs"]'), pad(p.h));
+    setDigits(box.querySelector('[data-u="min"]'), pad(p.m));
+    setDigits(box.querySelector('[data-u="sec"]'), pad(p.s));
 
     // Header chip: shown from the morning of Day 1 until the deadline
     var day1Start = at(1, '00:00');
@@ -860,8 +872,234 @@
   }
 
   /* ------------------------------------------------------------------
+     Motion and polish: hero entrance, scroll reveal, parallax,
+     scroll meter, back-to-top, pixel bursts. All of it respects the
+     Stop animation toggle (html[data-motion="off"]).
+     ------------------------------------------------------------------ */
+  function motionOn() { return document.documentElement.getAttribute('data-motion') !== 'off'; }
+
+  // Hero title: one span per letter so they can drop in like blocks
+  function splitTitle() {
+    var h = $('.hero-title');
+    if (!h || h.getAttribute('data-split')) return;
+    var text = h.textContent.trim();
+    h.setAttribute('data-split', '1');
+    h.textContent = '';
+    h.appendChild(el('span', 'visually-hidden', text));
+    var vis = el('span', 'title-letters');
+    vis.setAttribute('aria-hidden', 'true');
+    var i = 0;
+    text.split(' ').forEach(function (w, wi, all) {
+      var word = el('span', 'title-word' + (/\d/.test(w) ? ' title-word--num' : ''));
+      w.split('').forEach(function (ch) {
+        var s = el('span', 'title-letter', ch);
+        s.style.setProperty('--i', i++);
+        word.appendChild(s);
+      });
+      vis.appendChild(word);
+      if (wi < all.length - 1) vis.appendChild(document.createTextNode(' '));
+    });
+    h.appendChild(vis);
+  }
+
+  function addTwinkles() {
+    var sky = $('.hero .sky');
+    if (!sky) return;
+    var spots = [[12, 18], [28, 8], [46, 22], [63, 12], [82, 26], [91, 9], [38, 40], [72, 44]];
+    spots.forEach(function (p, i) {
+      var t = el('span', 'twinkle');
+      t.style.left = p[0] + '%';
+      t.style.top = p[1] + '%';
+      t.style.setProperty('--d', (i * 0.43).toFixed(2) + 's');
+      sky.appendChild(t);
+    });
+  }
+
+  // Scroll reveal: [selector, style, stagger among siblings]
+  var REVEAL = [
+    ['.inventory', 'up'],
+    ['.section-head', 'up'],
+    ['.boss-banner', 'pop'],
+    ['.day-tabs', 'up'],
+    ['.world-title', 'left'],
+    ['.stop-tile', 'pop', '.map'],
+    ['.stop-card', 'left', '.map'],
+    ['.guest-card', 'left'],
+    ['.topics h3', 'up'],
+    ['.topic', 'up', '.topic-list'],
+    ['.rulebook h3', 'up'],
+    ['.rule', 'left', '.rule-list'],
+    ['.submit-how', 'up'],
+    ['.scoreboard', 'right'],
+    ['.stat', 'up', '.stats'],
+    ['.scoreboard-total', 'up'],
+    ['.fact', 'pop', '.facts'],
+    ['.register-grid > div:first-child', 'left'],
+    ['.need-list li', 'left', '.need-list'],
+    ['.register-box', 'pop'],
+    ['.podium-item', 'pop', '.podium'],
+    ['.table-wrap', 'up'],
+    ['.contact', 'up', '.contacts'],
+    ['.footer-inner > *', 'up', '.footer-inner']
+  ];
+
+  var revealIO = null;
+  function countUp(node) {
+    var to = parseInt(node.textContent, 10);
+    if (!to || !motionOn() || !window.requestAnimationFrame) return;
+    var start = null;
+    var dur = 650;
+    node.textContent = '0';
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      node.textContent = String(Math.round(to * p));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    setTimeout(function () { requestAnimationFrame(frame); }, 250);
+  }
+
+  function setupReveal() {
+    window.__jamMotionReady = true;
+    var root = document.documentElement;
+    if (!('IntersectionObserver' in window)) { root.classList.remove('reveal-ready'); return; }
+
+    REVEAL.forEach(function (r) {
+      $$(r[0]).forEach(function (n) {
+        if (n.hasAttribute('data-reveal')) return;
+        n.setAttribute('data-reveal', r[1]);
+        if (r[2]) {
+          var group = n.closest(r[2]);
+          var sibs = group ? $$(r[0], group) : [n];
+          n.style.setProperty('--i', Math.min(sibs.indexOf(n), 8));
+        }
+      });
+    });
+
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target;
+        n.classList.add('is-in');
+        revealIO.unobserve(n);
+        if (n.classList.contains('stat')) countUp($('.stat-pts', n));
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    $$('[data-reveal], .map-wrap').forEach(function (n) { revealIO.observe(n); });
+  }
+
+  // Scroll-driven bits, batched into one frame
+  function setupScrollFX() {
+    var header = $('.site-header');
+    var meter = $('.scroll-meter');
+    var toTop = $('[data-to-top]');
+    var hero = $('.hero');
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (header) header.classList.toggle('is-scrolled', y > 8);
+      if (meter) {
+        // quantised into 40 blocks so the bar grows in pixel steps
+        var p = max > 0 ? Math.round(Math.min(1, y / max) * 40) / 40 : 0;
+        meter.style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      }
+      if (toTop) toTop.classList.toggle('is-shown', y > window.innerHeight * 0.9);
+      if (hero && y < hero.offsetHeight + 50) hero.style.setProperty('--sy', motionOn() ? Math.round(y) : 0);
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+
+    // gentle pointer parallax in the hero on mouse/trackpad devices
+    if (hero && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var mx = 0, my = 0, pq = false;
+      hero.addEventListener('pointermove', function (e) {
+        if (!motionOn()) return;
+        var r = hero.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        if (pq) return;
+        pq = true;
+        requestAnimationFrame(function () {
+          pq = false;
+          hero.style.setProperty('--mx', mx.toFixed(3));
+          hero.style.setProperty('--my', my.toFixed(3));
+        });
+      });
+      hero.addEventListener('pointerleave', function () {
+        hero.style.setProperty('--mx', 0);
+        hero.style.setProperty('--my', 0);
+      });
+    }
+  }
+
+  var BIT_COLORS = ['#E0344F', '#FF8A3D', '#FFC83D', '#3BBF6B', '#3D7BFF', '#FFFFFF'];
+  function burst(x, y, count) {
+    if (!motionOn()) return;
+    var n = count || 10;
+    for (var i = 0; i < n; i++) {
+      var b = el('span', 'pixel-bit');
+      var ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      var dist = 34 + Math.random() * 30;
+      b.style.left = x + 'px';
+      b.style.top = y + 'px';
+      b.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      b.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 12) + 'px');
+      b.style.setProperty('--c', BIT_COLORS[i % BIT_COLORS.length]);
+      b.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(b);
+      (function (node) {
+        node.addEventListener('animationend', function () { node.remove(); });
+        setTimeout(function () { if (node.parentNode) node.remove(); }, 1200);
+      })(b);
+    }
+  }
+
+  function setupBursts() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('.btn:not(.is-disabled), .day-tab, .to-top');
+      if (!t) return;
+      var x = e.clientX, y = e.clientY;
+      if (!e.detail || (!x && !y)) {
+        var r = t.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
+      }
+      burst(x, y, 10);
+    });
+
+    var mascot = $('.mascot');
+    if (!mascot) return;
+    mascot.addEventListener('animationend', function (e) {
+      if (e.animationName === 'drop-in') mascot.classList.add('is-landed');
+      if (e.animationName === 'mascot-jump') mascot.classList.remove('is-jumping');
+    });
+    // motion off or no drop-in animation: count it as landed straight away
+    if (!motionOn()) mascot.classList.add('is-landed');
+    setTimeout(function () { mascot.classList.add('is-landed'); }, 1400);
+    mascot.addEventListener('click', function (e) {
+      if (!motionOn()) return;
+      mascot.classList.remove('is-jumping');
+      void mascot.offsetWidth;
+      mascot.classList.add('is-jumping');
+      burst(e.clientX, e.clientY, 14);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Start
      ------------------------------------------------------------------ */
+  splitTitle();
+  addTwinkles();
   paintSprites(document);
   fillFields();
   fillPrizes();
@@ -876,6 +1114,9 @@
   setupMotion();
   setupTabs();
   setupNavSpy();
+  setupReveal();
+  setupScrollFX();
+  setupBursts();
   tick();
   if (HAS_DATES) setInterval(tick, 1000);
 
